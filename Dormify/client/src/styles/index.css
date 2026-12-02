@@ -1,0 +1,982 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+:root {
+  --primary-header: #202020;
+  --sidebar-bg: #202020;
+  --secondary-dark: #292929;
+  --dark-surface: #171717;
+  --button-bg: #202020;
+  --button-hover: #333333;
+  --dark-border: #3D3D3D;
+
+  --background: #F5F5F3;
+  --card: #FFFFFF;
+  --foreground: #202020;
+  --primary-text: #202020;
+  --secondary-text: #737373;
+  --light-border: #E5E5E5;
+  --white: #FFFFFF;
+
+  --primary-cta: #202020;
+  --primary-cta-text: #FFFFFF;
+  --secondary-cta: #FFFFFF;
+  --secondary-cta-text: #202020;
+
+  --accent: #202020;
+  --accent-hover: #333333;
+  --accent-glow: rgba(32, 32, 32, 0.15);
+  --background-accent: #F5F5F3;
+  --border-subtle: #E5E5E5;
+  --content-width: min(92vw, 1280px);
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Cinzel', 'Playfair Display', serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--background);
+  color: var(--foreground);
+  line-height: 1.5;
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* ==========================================================================
+   Zero-Scrollbar Architecture: Hide all scrollbars globally across all browsers
+   Preserves 100% natural, smooth scrolling via mouse wheel, trackpad, touch,
+   arrow keys, and programmatically, without displaying any scrollbar track or thumb.
+   ========================================================================== */
+html,
+body,
+#root,
+*,
+*::before,
+*::after {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+::-webkit-scrollbar,
+*::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+div::-webkit-scrollbar,
+section::-webkit-scrollbar,
+main::-webkit-scrollbar,
+article::-webkit-scrollbar,
+aside::-webkit-scrollbar,
+form::-webkit-scrollbar,
+ul::-webkit-scrollbar,
+ol::-webkit-scrollbar,
+table::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  -webkit-appearance: none !important;
+}
+
+::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
+  display: none !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner,
+::-webkit-scrollbar-button,
+*::-webkit-scrollbar-button {
+  display: none !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Hide scrollbar utility & modal scroll suppression */
+.no-scrollbar::-webkit-scrollbar,
+.no-scrollbar *::-webkit-scrollbar,
+[role="dialog"]::-webkit-scrollbar,
+[role="dialog"] *::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar,
+.no-scrollbar *,
+[role="dialog"],
+[role="dialog"] * {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #1a1a1a;
+}
+
+/* Responsive & Layout Utilities */
+.relative {
+  position: relative;
+}
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (min-width: 640px) {
+  .sm\:inline {
+    display: inline !important;
+  }
+  .sm\:flex {
+    display: flex !important;
+  }
+  .sm\:hidden {
+    display: none !important;
+  }
+}
+
+/* Unified Container Alignment */
+.w-content-width {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 4vw, 2.5rem);
+  padding-right: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Typography Helpers */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--button-bg);
+  color: #FFFFFF;
+  padding: 0.75rem 1.6rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--button-bg);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.btn-primary:hover {
+  background-color: var(--button-hover);
+  border-color: var(--button-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #FFFFFF;
+  color: var(--primary-text);
+  padding: 0.75rem 1.6rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--light-border);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+.btn-secondary:hover {
+  background-color: var(--background);
+  border-color: #D4D4D4;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Sign In Button Highlight & Light / Pulse Effect
+   ========================================================================== */
+.btn-signin-highlight {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: #FFFFFF;
+  color: #202020;
+  border-radius: 9999px;
+  font-weight: 600;
+  border: 1.5px solid #3D3D3D;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
+}
+
+.btn-signin-highlight:hover {
+  background-color: #F5F5F3;
+  border-color: #202020;
+  transform: translateY(-1px);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #202020;
+  color: #FFFFFF;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid #3D3D3D;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.25s ease;
+}
+.btn-gold:hover {
+  background-color: #333333;
+  border-color: #4A4A4A;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* Badge / Pills */
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--foreground);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(8px);
+}
+
+.pill-badge-dark {
+  background-color: rgba(26, 26, 26, 0.65);
+  color: #faf8f5;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Glassmorphism Card */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1rem;
+}
+
+.glass-panel-dark {
+  background: rgba(18, 18, 18, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+}
+
+/* Property Card Effects */
+.property-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+.property-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.12);
+}
+.property-card:hover .property-image {
+  transform: scale(1.06);
+}
+.property-image {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hero Section Styles */
+.hero-video-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-radial-blur {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 150vw;
+  height: 150vw;
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(4px);
+  -webkit-mask-image: radial-gradient(circle, black 20%, transparent 70%);
+  mask-image: radial-gradient(circle, black 20%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Overlay Menu */
+.menu-overlay {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
+  transition: clip-path 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.menu-overlay.open {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+/* Animation Utilities */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.animate-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Quote Alignment Helper */
+.hero-quote {
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+@media (max-width: 640px) {
+  .hero-quote {
+    text-align: left;
+    max-width: 100% !important;
+  }
+}
+
+/* Contact Section Balanced Alignment */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* ==========================================================================
+   Dormify – Premium Charcoal Black & White UI Theme
+   Palette:
+   - Primary Header: #202020
+   - Sidebar: #202020
+   - Secondary Dark: #292929
+   - Dark Surface: #171717
+   - Button Background: #202020
+   - Button Hover: #333333
+   - Dark Border: #3D3D3D
+   - Main Background: #F5F5F3
+   - Card Background: #FFFFFF
+   - Primary Text: #202020
+   - Secondary Text: #737373
+   - Light Border: #E5E5E5
+   - White: #FFFFFF
+   ========================================================================== */
+
+.dashboard-theme-forest {
+  --dash-primary: #202020;
+  --dash-secondary: #292929;
+  --dash-bg: #F5F5F3;
+  --dash-card: #FFFFFF;
+  --dash-accent: #202020;
+  --dash-text-primary: #202020;
+  --dash-text-secondary: #737373;
+  --dash-border: #E5E5E5;
+
+  background-color: #F5F5F3 !important;
+  color: #202020 !important;
+  font-family: var(--font-sans) !important;
+  min-height: 100vh;
+}
+
+/* Headings */
+.dashboard-theme-forest h1,
+.dashboard-theme-forest h2,
+.dashboard-theme-forest h3,
+.dashboard-theme-forest h4,
+.dashboard-theme-forest h5,
+.dashboard-theme-forest h6 {
+  color: #202020;
+  font-family: var(--font-sans);
+}
+
+.dashboard-theme-forest p {
+  color: #737373;
+}
+
+/* Top Stat & Metric Tiles */
+.dashboard-theme-forest .stat-card-forest,
+.dashboard-theme-forest .forest-card {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E5E5E5 !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
+  color: #202020 !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.dashboard-theme-forest .stat-card-forest:hover {
+  border-color: #202020 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Charcoal Black SaaS Sidebar */
+.dashboard-forest-sidebar {
+  background-color: #202020 !important;
+  border-right: 1px solid #3D3D3D !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #FFFFFF !important;
+}
+
+.dashboard-forest-sidebar .sidebar-heading {
+  color: #737373 !important;
+  font-size: 0.725rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+.dashboard-forest-sidebar .sidebar-subheading {
+  color: #737373 !important;
+  font-size: 0.8rem !important;
+  opacity: 0.9 !important;
+}
+
+.dashboard-forest-sidebar button {
+  color: #A3A3A3 !important;
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  border-radius: 8px !important;
+}
+
+.dashboard-forest-sidebar button svg {
+  color: #A3A3A3 !important;
+  transition: color 0.15s ease !important;
+}
+
+.dashboard-forest-sidebar button:hover {
+  background-color: #292929 !important;
+  color: #FFFFFF !important;
+  transform: none !important;
+}
+
+.dashboard-forest-sidebar button:hover svg {
+  color: #FFFFFF !important;
+}
+
+.dashboard-forest-sidebar button.active-sidebar-tab {
+  background-color: #333333 !important;
+  color: #FFFFFF !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+
+.dashboard-forest-sidebar button.active-sidebar-tab svg {
+  color: #FFFFFF !important;
+}
+
+.dashboard-forest-sidebar button.active-sidebar-tab > div > div > div {
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+
+/* Dashboard Inputs, Forms & Selects */
+.dashboard-theme-forest input:not([type="checkbox"]):not([type="radio"]),
+.dashboard-theme-forest select,
+.dashboard-theme-forest textarea {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E5E5E5 !important;
+  color: #202020 !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+}
+
+.dashboard-theme-forest input:focus,
+.dashboard-theme-forest select:focus,
+.dashboard-theme-forest textarea:focus {
+  border-color: #202020 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(32, 32, 32, 0.12) !important;
+}
+
+.dashboard-theme-forest input::placeholder,
+.dashboard-theme-forest textarea::placeholder {
+  color: #737373 !important;
+  opacity: 0.85 !important;
+}
+
+/* Dashboard Filter Tabs */
+.dashboard-theme-forest .dash-filter-btn {
+  padding: 0.45rem 1.1rem;
+  border-radius: 9999px;
+  font-size: 0.825rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid #E5E5E5;
+  background-color: #FFFFFF;
+  color: #737373;
+  transition: all 0.2s ease;
+}
+
+.dashboard-theme-forest .dash-filter-btn:hover {
+  background-color: #F5F5F3;
+  color: #202020;
+  border-color: #202020;
+}
+
+.dashboard-theme-forest .dash-filter-btn.active {
+  background-color: #202020 !important;
+  color: #FFFFFF !important;
+  border-color: #202020 !important;
+  box-shadow: 0 2px 8px rgba(32, 32, 32, 0.25) !important;
+}
+
+/* Dashboard Tables */
+.dashboard-theme-forest table {
+  background-color: #FFFFFF !important;
+  border-collapse: collapse !important;
+  width: 100% !important;
+}
+
+.dashboard-theme-forest thead tr,
+.dashboard-theme-forest th {
+  background-color: #F5F5F3 !important;
+  color: #202020 !important;
+  border-bottom: 1px solid #E5E5E5 !important;
+  font-weight: 600 !important;
+}
+
+.dashboard-theme-forest tbody tr {
+  background-color: #FFFFFF !important;
+  border-bottom: 1px solid #E5E5E5 !important;
+  transition: background-color 0.15s ease !important;
+}
+
+.dashboard-theme-forest tbody tr:hover {
+  background-color: #FAFAFA !important;
+}
+
+.dashboard-theme-forest td {
+  color: #202020 !important;
+  border-bottom: 1px solid #E5E5E5 !important;
+}
+
+/* Buttons */
+.dashboard-theme-forest .btn-primary,
+.dashboard-theme-forest .btn-forest-primary {
+  background-color: #202020 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #202020 !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.2s ease !important;
+}
+
+.dashboard-theme-forest .btn-primary:hover,
+.dashboard-theme-forest .btn-forest-primary:hover {
+  background-color: #333333 !important;
+  border-color: #333333 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16) !important;
+}
+
+.dashboard-theme-forest .btn-secondary,
+.dashboard-theme-forest .btn-forest-secondary {
+  background-color: #FFFFFF !important;
+  color: #202020 !important;
+  border: 1px solid #E5E5E5 !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
+  transition: all 0.2s ease !important;
+}
+
+.dashboard-theme-forest .btn-secondary:hover,
+.dashboard-theme-forest .btn-forest-secondary:hover {
+  background-color: #F5F5F3 !important;
+  border-color: #D4D4D4 !important;
+  color: #202020 !important;
+}
+
+.dashboard-theme-forest .btn-gold,
+.dashboard-theme-forest .btn-forest-gold {
+  background-color: #202020 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #3D3D3D !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.2s ease !important;
+}
+
+.dashboard-theme-forest .btn-gold:hover,
+.dashboard-theme-forest .btn-forest-gold:hover {
+  background-color: #333333 !important;
+  border-color: #4A4A4A !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16) !important;
+}
+
+/* Modals */
+.dashboard-theme-forest .forest-modal-overlay {
+  background-color: rgba(23, 23, 23, 0.6) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.dashboard-theme-forest .forest-modal-card {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E5E5E5 !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18) !important;
+  color: #202020 !important;
+  border-radius: 1.25rem !important;
+}
+
+/* Occupancy Meter & Progress Bars */
+.dashboard-theme-forest .progress-track-forest {
+  background-color: #E5E5E5 !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+}
+
+.dashboard-theme-forest .progress-bar-forest {
+  background-color: #202020 !important;
+  border-radius: 999px !important;
+}
+
+/* Deep cascading overrides for content area (outside sidebar) */
+.dashboard-theme-forest .dashboard-content-area h1,
+.dashboard-theme-forest .dashboard-content-area h2,
+.dashboard-theme-forest .dashboard-content-area h3,
+.dashboard-theme-forest .dashboard-content-area h4 {
+  color: #202020 !important;
+}
+
+.dashboard-theme-forest .dashboard-content-area p {
+  color: #737373 !important;
+}
+
+.dashboard-theme-forest .dashboard-content-area div[style*="rgba(255, 255, 255, 0.0"],
+.dashboard-theme-forest .dashboard-content-area div[style*="rgba(255,255,255,0.0"] {
+  background-color: #FFFFFF !important;
+  border-color: #E5E5E5 !important;
+  color: #202020 !important;
+}
+
+.dashboard-theme-forest .dashboard-content-area div[style*="background-color: rgba(20, 20, 20"],
+.dashboard-theme-forest .dashboard-content-area div[style*="backgroundColor: rgba(20, 20, 20"] {
+  background-color: #FAFAFA !important;
+  border-color: #E5E5E5 !important;
+  color: #202020 !important;
+}
+
+.dashboard-theme-forest .dashboard-content-area span[style*="#ffffff"],
+.dashboard-theme-forest .dashboard-content-area span[style*="rgb(255, 255, 255)"],
+.dashboard-theme-forest .dashboard-content-area div[style*="#ffffff"],
+.dashboard-theme-forest .dashboard-content-area div[style*="rgb(255, 255, 255)"] {
+  color: #202020 !important;
+}
+
+.dashboard-theme-forest .dashboard-content-area span[style*="rgba(255, 255, 255, 0.6"],
+.dashboard-theme-forest .dashboard-content-area span[style*="rgba(255, 255, 255, 0.7"],
+.dashboard-theme-forest .dashboard-content-area span[style*="rgba(255, 255, 255, 0.8"],
+.dashboard-theme-forest .dashboard-content-area div[style*="rgba(255, 255, 255, 0.6"],
+.dashboard-theme-forest .dashboard-content-area div[style*="rgba(255, 255, 255, 0.7"],
+.dashboard-theme-forest .dashboard-content-area div[style*="rgba(255, 255, 255, 0.8"] {
+  color: #737373 !important;
+}
+
+/* Photo Banner Overlays & Text Contrast */
+.dashboard-theme-forest .banner-text-white,
+.dashboard-theme-forest .banner-text-white span,
+.dashboard-theme-forest .banner-text-white div {
+  color: #FFFFFF !important;
+}
+.dashboard-theme-forest .banner-text-gold {
+  color: #FFFFFF !important;
+}
+
+
+/* ==========================================================================
+   Universal High-Contrast Readability System
+   Guarantees 100% readable font colors for all label text, small text,
+   headings, table headers, forms, and cards across the entire application.
+   ========================================================================== */
+
+/* Universal Labels */
+label,
+.form-label,
+.text-label,
+.label-text {
+  color: #374151 !important;
+  font-weight: 600 !important;
+}
+
+/* Universal Small text, Subtitles, Captions & Secondary Text */
+small,
+.text-small,
+.text-muted,
+.text-secondary,
+.small-text,
+.caption-text {
+  color: #4B5563 !important;
+}
+
+/* Base Headings & Text in Content Areas */
+.dashboard-theme-forest,
+.dashboard-theme-forest .dashboard-content-area,
+.dashboard-content-area,
+.stat-card-forest,
+.forest-card {
+  color: #202020 !important;
+}
+
+.dashboard-theme-forest h1,
+.dashboard-theme-forest h2,
+.dashboard-theme-forest h3,
+.dashboard-theme-forest h4,
+.dashboard-theme-forest h5,
+.dashboard-theme-forest h6,
+.dashboard-theme-forest .dashboard-content-area h1,
+.dashboard-theme-forest .dashboard-content-area h2,
+.dashboard-theme-forest .dashboard-content-area h3,
+.dashboard-theme-forest .dashboard-content-area h4,
+.dashboard-theme-forest .dashboard-content-area h5,
+.dashboard-theme-forest .dashboard-content-area h6 {
+  color: #202020 !important;
+}
+
+.dashboard-theme-forest p,
+.dashboard-theme-forest .dashboard-content-area p {
+  color: #4B5563 !important;
+}
+
+/* Force readable dark text on any stray white/transparent text inside content cards */
+.dashboard-theme-forest .dashboard-content-area div[style*="rgba(255, 255, 255"],
+.dashboard-theme-forest .dashboard-content-area div[style*="rgba(255,255,255"],
+.dashboard-theme-forest .dashboard-content-area span[style*="rgba(255, 255, 255"],
+.dashboard-theme-forest .dashboard-content-area span[style*="rgba(255,255,255"],
+.dashboard-theme-forest .dashboard-content-area p[style*="rgba(255, 255, 255"],
+.dashboard-theme-forest .dashboard-content-area p[style*="rgba(255,255,255"] {
+  color: #4B5563 !important;
+}
+
+.dashboard-theme-forest .dashboard-content-area div[style*="#ffffff"],
+.dashboard-theme-forest .dashboard-content-area div[style*="#FFFFFF"],
+.dashboard-theme-forest .dashboard-content-area div[style*="rgb(255, 255, 255)"],
+.dashboard-theme-forest .dashboard-content-area span[style*="#ffffff"],
+.dashboard-theme-forest .dashboard-content-area span[style*="#FFFFFF"],
+.dashboard-theme-forest .dashboard-content-area span[style*="rgb(255, 255, 255)"],
+.dashboard-theme-forest .dashboard-content-area strong[style*="#ffffff"],
+.dashboard-theme-forest .dashboard-content-area strong[style*="#FFFFFF"],
+.dashboard-theme-forest .dashboard-content-area h3[style*="#ffffff"],
+.dashboard-theme-forest .dashboard-content-area h4[style*="#ffffff"],
+.dashboard-theme-forest .dashboard-content-area h3[style*="#FFFFFF"],
+.dashboard-theme-forest .dashboard-content-area h4[style*="#FFFFFF"] {
+  color: #202020 !important;
+}
+
+/* Any transparent white box on light cards becomes a clean soft container */
+.dashboard-theme-forest .dashboard-content-area div[style*="rgba(255, 255, 255, 0.0"],
+.dashboard-theme-forest .dashboard-content-area div[style*="rgba(255,255,255,0.0"],
+.dashboard-theme-forest .dashboard-content-area div[style*="rgba(255, 255, 255, 0.1"],
+.dashboard-theme-forest .dashboard-content-area div[style*="rgba(255,255,255,0.1"] {
+  background-color: #F9FAFB !important;
+  border-color: #E5E5E5 !important;
+}
+
+/* Table headers & cells */
+.dashboard-theme-forest th,
+table th {
+  color: #374151 !important;
+  background-color: #F9FAFB !important;
+  font-weight: 600 !important;
+}
+
+.dashboard-theme-forest td,
+table td {
+  color: #202020 !important;
+}
+
+/* Form inputs & searchboxes */
+.dashboard-theme-forest input:not([type="checkbox"]):not([type="radio"]),
+.dashboard-theme-forest select,
+.dashboard-theme-forest textarea {
+  color: #202020 !important;
+  background-color: #FFFFFF !important;
+  border-color: #D1D5DB !important;
+}
+
+.dashboard-theme-forest input::placeholder,
+.dashboard-theme-forest textarea::placeholder {
+  color: #9CA3AF !important;
+}
+
+/* Exceptions: Preserve white text inside dark sidebars, dark buttons, and dark photo overlays */
+.dashboard-forest-sidebar,
+.dashboard-forest-sidebar * {
+  /* Sidebar remains dark #202020 */
+}
+
+.dashboard-forest-sidebar button.active-sidebar-tab,
+.dashboard-forest-sidebar button.active-sidebar-tab div,
+.dashboard-forest-sidebar button.active-sidebar-tab span {
+  color: #FFFFFF !important;
+}
+
+.btn-primary,
+.btn-gold,
+.btn-forest-primary,
+.btn-forest-gold,
+button.btn-primary *,
+button.btn-gold * {
+  color: #FFFFFF !important;
+}
+
+.banner-text-white,
+.banner-text-white * {
+  color: #FFFFFF !important;
+}
+
+/* Universal Modal Styling */
+[role="dialog"],
+.modal-card,
+.forest-modal-card {
+  background-color: #FFFFFF !important;
+  color: #202020 !important;
+  border: 1px solid #E5E5E5 !important;
+  border-radius: 1.25rem !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15) !important;
+}
+
+[role="dialog"] h1,
+[role="dialog"] h2,
+[role="dialog"] h3,
+[role="dialog"] h4,
+.modal-card h1,
+.modal-card h2,
+.modal-card h3,
+.modal-card h4,
+.forest-modal-card h1,
+.forest-modal-card h2,
+.forest-modal-card h3,
+.forest-modal-card h4 {
+  color: #202020 !important;
+}
+
+[role="dialog"] label,
+.modal-card label,
+.forest-modal-card label {
+  color: #374151 !important;
+  font-weight: 600 !important;
+}
+
+[role="dialog"] p,
+.modal-card p,
+.forest-modal-card p {
+  color: #4B5563 !important;
+}
+
+[role="dialog"] input:not([type="checkbox"]):not([type="radio"]),
+[role="dialog"] select,
+[role="dialog"] textarea,
+.modal-card input:not([type="checkbox"]):not([type="radio"]),
+.modal-card select,
+.modal-card textarea {
+  background-color: #FFFFFF !important;
+  color: #202020 !important;
+  border-color: #D1D5DB !important;
+}
+
