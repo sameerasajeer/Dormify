@@ -61,6 +61,26 @@ export default function RegisterPage() {
     }
   };
 
+  const inputStyle = {
+    width: '100%',
+    height: '52px',
+    borderRadius: '8px',
+    border: '1px solid #D1D5DB',
+    backgroundColor: '#FFFFFF',
+    padding: '0 1.25rem',
+    fontSize: '0.95rem',
+    color: '#111827',
+    outline: 'none',
+  };
+
+  const labelStyle = {
+    display: 'block',
+    fontSize: '0.785rem',
+    fontWeight: 600,
+    color: '#374151',
+    marginBottom: '0.3rem',
+  };
+
   return (
     <section
       id="register"
@@ -125,7 +145,7 @@ export default function RegisterPage() {
                 style={{
                   fontSize: '1.05rem',
                   lineHeight: 1.65,
-                  color: '#374151',
+                  color: '#E5E7EB',
                   marginTop: '1rem',
                   maxWidth: '520px',
                 }}
@@ -138,31 +158,31 @@ export default function RegisterPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '0.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
                 <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'rgba(255, 255, 255, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <MapPin size={18} color="#737373" />
+                  <MapPin size={18} color="#f3eedf" />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#4B5563' }}>Hostel Office</div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 500 }}>Dormify Campus • Block A & B</div>
+                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#D1D5DB' }}>Hostel Office</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 500, color: '#FFFFFF' }}>Dormify Campus • Block A & B</div>
                 </div>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
                 <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'rgba(255, 255, 255, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Phone size={18} color="#737373" />
+                  <Phone size={18} color="#f3eedf" />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#4B5563' }}>Warden Helpdesk</div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 500 }}>+91 98765 43210</div>
+                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#D1D5DB' }}>Warden Helpdesk</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 500, color: '#FFFFFF' }}>+91 98765 43210</div>
                 </div>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
                 <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'rgba(255, 255, 255, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Clock size={18} color="#737373" />
+                  <Clock size={18} color="#f3eedf" />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#4B5563' }}>Check-in Hours</div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 500 }}>Daily 08:00 AM – 10:00 PM</div>
+                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#D1D5DB' }}>Check-in Hours</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 500, color: '#FFFFFF' }}>Daily 08:00 AM – 10:00 PM</div>
                 </div>
               </div>
             </div>
@@ -202,7 +222,7 @@ export default function RegisterPage() {
                 style={{
                   fontSize: 'clamp(2rem, 3.5vw, 2.75rem)',
                   fontWeight: 500,
-                  color: '#ffffff',
+                  color: '#111827',
                   margin: '0.35rem 0 0.5rem 0',
                 }}
               >
@@ -216,21 +236,21 @@ export default function RegisterPage() {
                   marginTop: '0.75rem',
                   padding: '0.65rem 0.85rem',
                   borderRadius: '8px',
-                  backgroundColor: 'rgba(201, 169, 110, 0.12)',
-                  border: '1px solid rgba(201, 169, 110, 0.25)',
+                  backgroundColor: '#FEF3C7',
+                  border: '1px solid #F59E0B',
                   fontSize: '0.785rem',
-                  color: '#e6cca0',
+                  color: '#78350F',
                   lineHeight: 1.45,
                 }}
               >
-                <strong style={{ color: '#ffffff' }}>Notice for Staff:</strong> Staff accounts can only be created by the hostel administrator. If you are a staff member, please obtain your login credentials from the admin.
+                <strong style={{ color: '#451A03' }}>Notice for Staff:</strong> Staff accounts can only be created by the hostel administrator. If you are a staff member, please obtain your login credentials from the admin.
               </div>
             </div>
 
             {/* Form */}
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.785rem', fontWeight: 600, color: '#4B5563', marginBottom: '0.3rem' }}>
+                <label style={labelStyle}>
                   Full Name *
                 </label>
                 <input
@@ -239,23 +259,13 @@ export default function RegisterPage() {
                   placeholder="e.g. John Doe"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  style={{
-                    width: '100%',
-                    height: '52px',
-                    borderRadius: '8px',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                    padding: '0 1.25rem',
-                    fontSize: '0.95rem',
-                    color: '#ffffff',
-                    outline: 'none',
-                  }}
+                  style={inputStyle}
                 />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '0.85rem' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.785rem', fontWeight: 600, color: '#4B5563', marginBottom: '0.3rem' }}>
+                  <label style={labelStyle}>
                     Email Address *
                   </label>
                   <input
@@ -264,21 +274,11 @@ export default function RegisterPage() {
                     placeholder="resident@dormify.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    style={{
-                      width: '100%',
-                      height: '52px',
-                      borderRadius: '8px',
-                      border: '1px solid rgba(255, 255, 255, 0.2)',
-                      backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                      padding: '0 1.25rem',
-                      fontSize: '0.95rem',
-                      color: '#ffffff',
-                      outline: 'none',
-                    }}
+                    style={inputStyle}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.785rem', fontWeight: 600, color: '#4B5563', marginBottom: '0.3rem' }}>
+                  <label style={labelStyle}>
                     Phone Number *
                   </label>
                   <input
@@ -287,24 +287,14 @@ export default function RegisterPage() {
                     placeholder="+91 98765 43210"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    style={{
-                      width: '100%',
-                      height: '52px',
-                      borderRadius: '8px',
-                      border: '1px solid rgba(255, 255, 255, 0.2)',
-                      backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                      padding: '0 1.25rem',
-                      fontSize: '0.95rem',
-                      color: '#ffffff',
-                      outline: 'none',
-                    }}
+                    style={inputStyle}
                   />
                 </div>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '0.85rem' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.785rem', fontWeight: 600, color: '#4B5563', marginBottom: '0.3rem' }}>
+                  <label style={labelStyle}>
                     Password *
                   </label>
                   <input
@@ -313,21 +303,11 @@ export default function RegisterPage() {
                     placeholder="••••••••"
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    style={{
-                      width: '100%',
-                      height: '52px',
-                      borderRadius: '8px',
-                      border: '1px solid rgba(255, 255, 255, 0.2)',
-                      backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                      padding: '0 1.25rem',
-                      fontSize: '0.95rem',
-                      color: '#ffffff',
-                      outline: 'none',
-                    }}
+                    style={inputStyle}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.785rem', fontWeight: 600, color: '#4B5563', marginBottom: '0.3rem' }}>
+                  <label style={labelStyle}>
                     Confirm Password *
                   </label>
                   <input
@@ -336,17 +316,7 @@ export default function RegisterPage() {
                     placeholder="••••••••"
                     value={formData.confirmPassword}
                     onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                    style={{
-                      width: '100%',
-                      height: '52px',
-                      borderRadius: '8px',
-                      border: '1px solid rgba(255, 255, 255, 0.2)',
-                      backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                      padding: '0 1.25rem',
-                      fontSize: '0.95rem',
-                      color: '#ffffff',
-                      outline: 'none',
-                    }}
+                    style={inputStyle}
                   />
                 </div>
               </div>
@@ -360,9 +330,9 @@ export default function RegisterPage() {
                     padding: '0.85rem 1rem',
                     borderRadius: '8px',
                     fontSize: '0.875rem',
-                    backgroundColor: feedback.type === 'success' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)',
-                    border: `1px solid ${feedback.type === 'success' ? '#10b981' : '#ef4444'}`,
-                    color: feedback.type === 'success' ? '#6ee7b7' : '#fca5a5',
+                    backgroundColor: feedback.type === 'success' ? '#ECFDF5' : '#FEF2F2',
+                    border: `1px solid ${feedback.type === 'success' ? '#10B981' : '#EF4444'}`,
+                    color: feedback.type === 'success' ? '#065F46' : '#991B1B',
                   }}
                 >
                   {feedback.type === 'success' ? <CheckCircle2 size={18} /> : <AlertCircle size={18} />}
@@ -396,7 +366,7 @@ export default function RegisterPage() {
               style={{
                 marginTop: '1.5rem',
                 paddingTop: '1.25rem',
-                borderTop: '1px solid rgba(255, 255, 255, 0.15)',
+                borderTop: '1px solid #E5E7EB',
                 display: 'flex',
                 flexWrap: 'wrap',
                 alignItems: 'center',
@@ -414,8 +384,7 @@ export default function RegisterPage() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.6rem',
-                  backgroundColor: 'rgba(255, 255, 255, 0.15)',
-                  backdropFilter: 'blur(8px)',
+                  backgroundColor: '#202020',
                   padding: '0.5rem 1.1rem',
                   borderRadius: '9999px',
                   fontSize: '0.825rem',
@@ -424,8 +393,8 @@ export default function RegisterPage() {
                   textDecoration: 'none',
                   transition: 'background-color 0.2s',
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.25)')}
-                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.15)')}
+                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#333333')}
+                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#202020')}
               >
                 <span>Sign In</span>
               </Link>

@@ -129,6 +129,38 @@ export default function LoginPage() {
     }
   };
 
+  const inputStyle = {
+    width: '100%',
+    height: '52px',
+    borderRadius: '8px',
+    border: '1px solid #D1D5DB',
+    backgroundColor: '#FFFFFF',
+    padding: '0 1.25rem',
+    fontSize: '0.95rem',
+    color: '#111827',
+    outline: 'none',
+  };
+
+  const modalInputStyle = {
+    width: '100%',
+    height: '46px',
+    borderRadius: '8px',
+    border: '1px solid #D1D5DB',
+    backgroundColor: '#F9FAFB',
+    padding: '0 1rem',
+    color: '#111827',
+    outline: 'none',
+    fontSize: '0.9rem',
+  };
+
+  const labelStyle = {
+    display: 'block',
+    fontSize: '0.785rem',
+    fontWeight: 600,
+    color: '#374151',
+    marginBottom: '0.35rem',
+  };
+
   return (
     <section
       id="login"
@@ -193,7 +225,7 @@ export default function LoginPage() {
                 style={{
                   fontSize: '1.05rem',
                   lineHeight: 1.65,
-                  color: '#374151',
+                  color: '#E5E7EB',
                   marginTop: '1rem',
                   maxWidth: '520px',
                 }}
@@ -206,41 +238,41 @@ export default function LoginPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '0.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
                 <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'rgba(255, 255, 255, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <MapPin size={18} color="#737373" />
+                  <MapPin size={18} color="#f3eedf" />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#4B5563' }}>Hostel Location</div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 500 }}>Dormify Campus • Block A & B • Main Boulevard</div>
+                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#D1D5DB' }}>Hostel Location</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 500, color: '#FFFFFF' }}>Dormify Campus • Block A & B • Main Boulevard</div>
                 </div>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
                 <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'rgba(255, 255, 255, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Phone size={18} color="#737373" />
+                  <Phone size={18} color="#f3eedf" />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#4B5563' }}>Admin Desk / Helpdesk</div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 500 }}>+91 98765 43210</div>
+                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#D1D5DB' }}>Admin Desk / Helpdesk</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 500, color: '#FFFFFF' }}>+91 98765 43210</div>
                 </div>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
                 <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'rgba(255, 255, 255, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Mail size={18} color="#737373" />
+                  <Mail size={18} color="#f3eedf" />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#4B5563' }}>Support Email</div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 500 }}>support@dormify.com</div>
+                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#D1D5DB' }}>Support Email</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 500, color: '#FFFFFF' }}>support@dormify.com</div>
                 </div>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
                 <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'rgba(255, 255, 255, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Clock size={18} color="#737373" />
+                  <Clock size={18} color="#f3eedf" />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#4B5563' }}>Availability</div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 500 }}>Monday – Sunday, 24/7 Security & Support</div>
+                  <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#D1D5DB' }}>Availability</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 500, color: '#FFFFFF' }}>Monday – Sunday, 24/7 Security & Support</div>
                 </div>
               </div>
             </div>
@@ -278,7 +310,7 @@ export default function LoginPage() {
                 style={{
                   fontSize: 'clamp(2rem, 3.5vw, 2.75rem)',
                   fontWeight: 500,
-                  color: '#ffffff',
+                  color: '#111827',
                   margin: '0.35rem 0 0.5rem 0',
                 }}
               >
@@ -292,7 +324,7 @@ export default function LoginPage() {
             {/* Form */}
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.785rem', fontWeight: 600, color: '#4B5563', marginBottom: '0.35rem' }}>
+                <label style={labelStyle}>
                   Email Address
                 </label>
                 <input
@@ -301,22 +333,12 @@ export default function LoginPage() {
                   placeholder="resident@dormify.com"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  style={{
-                    width: '100%',
-                    height: '52px',
-                    borderRadius: '8px',
-                    border: '1px solid #E5E5E5',
-                    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                    padding: '0 1.25rem',
-                    fontSize: '0.95rem',
-                    color: '#ffffff',
-                    outline: 'none',
-                  }}
+                  style={inputStyle}
                 />
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.785rem', fontWeight: 600, color: '#4B5563', marginBottom: '0.35rem' }}>
+                <label style={labelStyle}>
                   Password
                 </label>
                 <input
@@ -325,17 +347,7 @@ export default function LoginPage() {
                   placeholder="••••••••"
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                  style={{
-                    width: '100%',
-                    height: '52px',
-                    borderRadius: '8px',
-                    border: '1px solid #E5E5E5',
-                    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                    padding: '0 1.25rem',
-                    fontSize: '0.95rem',
-                    color: '#ffffff',
-                    outline: 'none',
-                  }}
+                  style={inputStyle}
                 />
               </div>
 
@@ -370,9 +382,9 @@ export default function LoginPage() {
                     padding: '0.85rem 1rem',
                     borderRadius: '8px',
                     fontSize: '0.875rem',
-                    backgroundColor: feedback.type === 'success' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)',
-                    border: `1px solid ${feedback.type === 'success' ? '#10b981' : '#ef4444'}`,
-                    color: feedback.type === 'success' ? '#6ee7b7' : '#fca5a5',
+                    backgroundColor: feedback.type === 'success' ? '#ECFDF5' : '#FEF2F2',
+                    border: `1px solid ${feedback.type === 'success' ? '#10B981' : '#EF4444'}`,
+                    color: feedback.type === 'success' ? '#065F46' : '#991B1B',
                   }}
                 >
                   {feedback.type === 'success' ? <CheckCircle2 size={18} /> : <AlertCircle size={18} />}
@@ -481,8 +493,7 @@ export default function LoginPage() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.6rem',
-                  backgroundColor: 'rgba(255, 255, 255, 0.15)',
-                  backdropFilter: 'blur(8px)',
+                  backgroundColor: '#202020',
                   padding: '0.5rem 1.1rem',
                   borderRadius: '9999px',
                   fontSize: '0.825rem',
@@ -491,8 +502,8 @@ export default function LoginPage() {
                   textDecoration: 'none',
                   transition: 'background-color 0.2s',
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.25)')}
-                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.15)')}
+                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#333333')}
+                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#202020')}
               >
                 <span>Register</span>
               </Link>
@@ -525,7 +536,7 @@ export default function LoginPage() {
               borderRadius: '1rem',
               padding: '2rem',
               boxShadow: '0 20px 40px rgba(0,0,0,0.5)',
-              color: '#ffffff',
+              color: '#111827',
               position: 'relative',
             }}
           >
@@ -555,9 +566,9 @@ export default function LoginPage() {
                   borderRadius: '8px',
                   fontSize: '0.825rem',
                   marginBottom: '1rem',
-                  backgroundColor: forgotFeedback.type === 'success' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)',
-                  border: `1px solid ${forgotFeedback.type === 'success' ? '#10b981' : '#ef4444'}`,
-                  color: forgotFeedback.type === 'success' ? '#6ee7b7' : '#fca5a5',
+                  backgroundColor: forgotFeedback.type === 'success' ? '#ECFDF5' : '#FEF2F2',
+                  border: `1px solid ${forgotFeedback.type === 'success' ? '#10B981' : '#EF4444'}`,
+                  color: forgotFeedback.type === 'success' ? '#065F46' : '#991B1B',
                 }}
               >
                 {forgotFeedback.message}
@@ -570,7 +581,7 @@ export default function LoginPage() {
                   Enter your registered Dormify email address. A password reset token will be generated for your account.
                 </p>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: '#4B5563', marginBottom: '0.35rem' }}>
+                  <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: '#374151', marginBottom: '0.35rem' }}>
                     Registered Email
                   </label>
                   <input
@@ -579,17 +590,7 @@ export default function LoginPage() {
                     placeholder="e.g. resident@example.com"
                     value={forgotEmail}
                     onChange={(e) => setForgotEmail(e.target.value)}
-                    style={{
-                      width: '100%',
-                      height: '46px',
-                      borderRadius: '8px',
-                      border: '1px solid #E5E5E5',
-                      backgroundColor: '#F9FAFB',
-                      padding: '0 1rem',
-                      color: '#ffffff',
-                      outline: 'none',
-                      fontSize: '0.9rem',
-                    }}
+                    style={modalInputStyle}
                   />
                 </div>
                 <button
@@ -607,7 +608,7 @@ export default function LoginPage() {
                   Provide your reset token and your new chosen password.
                 </p>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: '#4B5563', marginBottom: '0.35rem' }}>
+                  <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: '#374151', marginBottom: '0.35rem' }}>
                     Reset Token
                   </label>
                   <input
@@ -617,21 +618,14 @@ export default function LoginPage() {
                     value={resetToken}
                     onChange={(e) => setResetToken(e.target.value)}
                     style={{
-                      width: '100%',
-                      height: '46px',
-                      borderRadius: '8px',
-                      border: '1px solid #E5E5E5',
-                      backgroundColor: '#F9FAFB',
-                      padding: '0 1rem',
-                      color: '#ffffff',
-                      outline: 'none',
+                      ...modalInputStyle,
                       fontSize: '0.85rem',
                       fontFamily: 'monospace',
                     }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: '#4B5563', marginBottom: '0.35rem' }}>
+                  <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: '#374151', marginBottom: '0.35rem' }}>
                     New Password (min 6 characters)
                   </label>
                   <input
@@ -641,17 +635,7 @@ export default function LoginPage() {
                     placeholder="Enter new strong password"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    style={{
-                      width: '100%',
-                      height: '46px',
-                      borderRadius: '8px',
-                      border: '1px solid #E5E5E5',
-                      backgroundColor: '#F9FAFB',
-                      padding: '0 1rem',
-                      color: '#ffffff',
-                      outline: 'none',
-                      fontSize: '0.9rem',
-                    }}
+                    style={modalInputStyle}
                   />
                 </div>
                 <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.5rem' }}>
