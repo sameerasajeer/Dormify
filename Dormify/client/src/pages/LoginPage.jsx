@@ -114,10 +114,15 @@ export default function LoginPage() {
 
       navigate(destination, { replace: true });
     } catch (err) {
+      const apiErrors = err.response?.data?.errors;
+      const firstFieldError =
+        apiErrors && typeof apiErrors === 'object' ? Object.values(apiErrors)[0] : null;
+
       const msg =
         err.response?.data?.message ||
-        (err.message && err.message.includes('Network Error')
-          ? 'Cannot connect to Dormify server. Please check your network connection.'
+        firstFieldError ||
+        (err.response?.status >= 500 || (err.message && err.message.includes('Network Error'))
+          ? 'Cannot connect to Dormify server. Please ensure the backend server is running on port 5001.'
           : 'Login failed. Please check your email and password.');
 
       setFeedback({
