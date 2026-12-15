@@ -1,24 +1,177 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Mail, Lock, Phone, User, AlertCircle, CheckCircle2, ShieldCheck, MapPin, Clock } from 'lucide-react';
+import { Phone, AlertCircle, CheckCircle2, MapPin, Clock, Eye, EyeOff, ChevronsUpDown } from 'lucide-react';
 import { auth } from '../services/api';
+import { useAuth } from '../context/AuthContext';
+
+function CountryFlag({ iso }) {
+  const base = { width: '20px', height: '14px', borderRadius: '2px', flexShrink: 0, display: 'block', boxShadow: '0 0 0 1px rgba(0,0,0,0.12)' };
+  switch (iso) {
+    case 'IN':
+      return (
+        <svg viewBox="0 0 20 14" style={base}>
+          <rect width="20" height="4.67" fill="#FF9933" />
+          <rect y="4.67" width="20" height="4.67" fill="#FFFFFF" />
+          <rect y="9.33" width="20" height="4.67" fill="#138808" />
+          <circle cx="10" cy="7" r="1.6" fill="none" stroke="#000080" strokeWidth="0.7" />
+        </svg>
+      );
+    case 'US':
+      return (
+        <svg viewBox="0 0 20 14" style={base}>
+          <rect width="20" height="14" fill="#FFFFFF" />
+          {[0, 2, 4, 6, 8, 10, 12].map((y) => (
+            <rect key={y} y={y} width="20" height="1.1" fill="#B22234" />
+          ))}
+          <rect width="9" height="7.5" fill="#3C3B6E" />
+        </svg>
+      );
+    case 'GB':
+      return (
+        <svg viewBox="0 0 20 14" style={base}>
+          <rect width="20" height="14" fill="#012169" />
+          <path d="M0,0 L20,14 M20,0 L0,14" stroke="#FFFFFF" strokeWidth="2.4" />
+          <path d="M0,0 L20,14 M20,0 L0,14" stroke="#C8102E" strokeWidth="1.2" />
+          <path d="M10,0 V14 M0,7 H20" stroke="#FFFFFF" strokeWidth="4" />
+          <path d="M10,0 V14 M0,7 H20" stroke="#C8102E" strokeWidth="2.2" />
+        </svg>
+      );
+    case 'AE':
+      return (
+        <svg viewBox="0 0 20 14" style={base}>
+          <rect x="5" width="15" height="4.67" fill="#00732F" />
+          <rect x="5" y="4.67" width="15" height="4.67" fill="#FFFFFF" />
+          <rect x="5" y="9.33" width="15" height="4.67" fill="#000000" />
+          <rect width="5" height="14" fill="#FF0000" />
+        </svg>
+      );
+    case 'SG':
+      return (
+        <svg viewBox="0 0 20 14" style={base}>
+          <rect width="20" height="7" fill="#EF3340" />
+          <rect y="7" width="20" height="7" fill="#FFFFFF" />
+          <circle cx="4.5" cy="3.5" r="2" fill="#FFFFFF" />
+          <circle cx="5.3" cy="3.5" r="1.7" fill="#EF3340" />
+        </svg>
+      );
+    case 'AU':
+      return (
+        <svg viewBox="0 0 20 14" style={base}>
+          <rect width="20" height="14" fill="#00008B" />
+          <rect width="9" height="7" fill="#012169" />
+          <path d="M4.5,0 V7 M0,3.5 H9" stroke="#FFFFFF" strokeWidth="1.8" />
+          <path d="M4.5,0 V7 M0,3.5 H9" stroke="#C8102E" strokeWidth="1" />
+          <circle cx="14.5" cy="4.5" r="1" fill="#FFFFFF" />
+          <circle cx="15.5" cy="9.5" r="1" fill="#FFFFFF" />
+        </svg>
+      );
+    case 'MY':
+      return (
+        <svg viewBox="0 0 20 14" style={base}>
+          <rect width="20" height="14" fill="#FFFFFF" />
+          {[0, 2, 4, 6, 8, 10, 12].map((y) => (
+            <rect key={y} y={y} width="20" height="1.1" fill="#CC0001" />
+          ))}
+          <rect width="10" height="7.5" fill="#010066" />
+          <circle cx="4.5" cy="3.8" r="2" fill="#FFCC00" />
+        </svg>
+      );
+    case 'DE':
+      return (
+        <svg viewBox="0 0 20 14" style={base}>
+          <rect width="20" height="4.67" fill="#000000" />
+          <rect y="4.67" width="20" height="4.67" fill="#DD0000" />
+          <rect y="9.33" width="20" height="4.67" fill="#FFCE00" />
+        </svg>
+      );
+    case 'FR':
+      return (
+        <svg viewBox="0 0 20 14" style={base}>
+          <rect width="6.67" height="14" fill="#002395" />
+          <rect x="6.67" width="6.67" height="14" fill="#FFFFFF" />
+          <rect x="13.33" width="6.67" height="14" fill="#ED2939" />
+        </svg>
+      );
+    case 'JP':
+    default:
+      return (
+        <svg viewBox="0 0 20 14" style={base}>
+          <rect width="20" height="14" fill="#FFFFFF" />
+          <circle cx="10" cy="7" r="3.5" fill="#BC002D" />
+        </svg>
+      );
+  }
+}
+
+const COUNTRY_CODES = [
+  { iso: 'IN', code: '+91', name: 'India' },
+  { iso: 'US', code: '+1', name: 'United States' },
+  { iso: 'GB', code: '+44', name: 'United Kingdom' },
+  { iso: 'AE', code: '+971', name: 'UAE' },
+  { iso: 'SG', code: '+65', name: 'Singapore' },
+  { iso: 'AU', code: '+61', name: 'Australia' },
+  { iso: 'MY', code: '+60', name: 'Malaysia' },
+  { iso: 'DE', code: '+49', name: 'Germany' },
+  { iso: 'FR', code: '+33', name: 'France' },
+  { iso: 'JP', code: '+81', name: 'Japan' },
+];
 
 export default function RegisterPage() {
   const navigate = useNavigate();
+  const { login, token, user } = useAuth();
+  const countryDropdownRef = useRef(null);
 
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    countryCode: '+91',
     phone: '',
     password: '',
     confirmPassword: '',
     role: 'resident',
   });
+  const [showCountryMenu, setShowCountryMenu] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState(null);
 
+  const selectedCountry = COUNTRY_CODES.find((c) => c.code === formData.countryCode) || COUNTRY_CODES[0];
+
+  useEffect(() => {
+    if (token && user) {
+      if (user.role === 'admin') navigate('/admin/dashboard', { replace: true });
+      else if (user.role === 'staff') navigate('/staff/dashboard', { replace: true });
+      else navigate('/resident/dashboard', { replace: true });
+    }
+  }, [token, user, navigate]);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (countryDropdownRef.current && !countryDropdownRef.current.contains(e.target)) {
+        setShowCountryMenu(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (formData.name.trim().length < 2) {
+      setFeedback({
+        type: 'error',
+        message: 'Name must be at least 2 characters.',
+      });
+      return;
+    }
+    if (formData.password.length < 6) {
+      setFeedback({
+        type: 'error',
+        message: 'Password must be at least 6 characters.',
+      });
+      return;
+    }
     if (formData.password !== formData.confirmPassword) {
       setFeedback({
         type: 'error',
@@ -31,25 +184,48 @@ export default function RegisterPage() {
     setFeedback(null);
 
     try {
-      await auth.register({
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
+      const cleanPhone = formData.phone.trim();
+      const formattedPhone = cleanPhone
+        ? cleanPhone.startsWith('+')
+          ? cleanPhone
+          : `${formData.countryCode} ${cleanPhone}`
+        : '';
+
+      const res = await auth.register({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formattedPhone,
         password: formData.password,
         role: 'resident',
       });
+
+      const jwtToken = res.data?.token || res.data?.data?.token;
+      const userData = res.data?.data || res.data?.user;
+
+      if (jwtToken && userData) {
+        login(jwtToken, {
+          ...userData,
+          isPending: userData.role === 'resident' ? true : Boolean(userData.isPending),
+        });
+      }
+
       setFeedback({
         type: 'success',
-        message: 'Account registered successfully! Redirecting to login...',
+        message: 'Account registered successfully! Redirecting to your dashboard...',
       });
       setTimeout(() => {
-        navigate('/login');
-      }, 1500);
+        navigate('/resident/dashboard', { replace: true });
+      }, 800);
     } catch (err) {
+      const apiErrors = err.response?.data?.errors;
+      const firstFieldError =
+        apiErrors && typeof apiErrors === 'object' ? Object.values(apiErrors)[0] : null;
+
       const msg =
         err.response?.data?.message ||
-        (err.message && err.message.includes('Network Error')
-          ? 'Cannot connect to Dormify server. Please check your network connection.'
+        firstFieldError ||
+        (err.response?.status >= 500 || (err.message && err.message.includes('Network Error'))
+          ? 'Cannot connect to Dormify server. Please ensure the backend server is running on port 5001.'
           : 'Registration failed. Please check your inputs and try again.');
 
       setFeedback({
@@ -281,14 +457,117 @@ export default function RegisterPage() {
                   <label style={labelStyle}>
                     Phone Number *
                   </label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="+91 98765 43210"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    style={inputStyle}
-                  />
+                  <div
+                    ref={countryDropdownRef}
+                    style={{
+                      position: 'relative',
+                      display: 'flex',
+                      alignItems: 'center',
+                      width: '100%',
+                      height: '52px',
+                      borderRadius: '8px',
+                      border: '1px solid #D1D5DB',
+                      backgroundColor: '#FFFFFF',
+                    }}
+                  >
+                    <button
+                      type="button"
+                      aria-label="Select Country Code"
+                      onClick={() => setShowCountryMenu((prev) => !prev)}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.45rem',
+                        height: '100%',
+                        padding: '0 0.7rem 0 0.85rem',
+                        border: 'none',
+                        borderRight: '1px solid #E5E7EB',
+                        backgroundColor: 'transparent',
+                        color: '#374151',
+                        fontSize: '0.95rem',
+                        fontWeight: 500,
+                        cursor: 'pointer',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <CountryFlag iso={selectedCountry.iso} />
+                      <span>{selectedCountry.code}</span>
+                      <ChevronsUpDown size={14} color="#6B7280" />
+                    </button>
+
+                    {showCountryMenu && (
+                      <div
+                        style={{
+                          position: 'absolute',
+                          top: 'calc(100% + 4px)',
+                          left: 0,
+                          zIndex: 50,
+                          minWidth: '220px',
+                          maxHeight: '220px',
+                          overflowY: 'auto',
+                          backgroundColor: '#FFFFFF',
+                          border: '1px solid #D1D5DB',
+                          borderRadius: '8px',
+                          boxShadow: '0 10px 25px rgba(0, 0, 0, 0.12)',
+                          padding: '0.25rem',
+                        }}
+                      >
+                        {COUNTRY_CODES.map((c) => {
+                          const isSelected = c.code === formData.countryCode;
+                          return (
+                            <button
+                              key={c.code}
+                              type="button"
+                              onClick={() => {
+                                setFormData({ ...formData, countryCode: c.code });
+                                setShowCountryMenu(false);
+                              }}
+                              style={{
+                                width: '100%',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                gap: '0.6rem',
+                                padding: '0.5rem 0.65rem',
+                                border: 'none',
+                                borderRadius: '6px',
+                                backgroundColor: isSelected ? '#F3F4F6' : 'transparent',
+                                color: '#111827',
+                                fontSize: '0.875rem',
+                                cursor: 'pointer',
+                                textAlign: 'left',
+                              }}
+                            >
+                              <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                                <CountryFlag iso={c.iso} />
+                                <span>{c.name}</span>
+                              </span>
+                              <span style={{ color: '#6B7280', fontWeight: 500 }}>{c.code}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    <input
+                      type="tel"
+                      required
+                      placeholder="Phone Number"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      style={{
+                        flex: 1,
+                        minWidth: 0,
+                        height: '100%',
+                        border: 'none',
+                        backgroundColor: 'transparent',
+                        padding: '0 1rem',
+                        fontSize: '0.95rem',
+                        color: '#111827',
+                        outline: 'none',
+                      }}
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -297,27 +576,75 @@ export default function RegisterPage() {
                   <label style={labelStyle}>
                     Password *
                   </label>
-                  <input
-                    type="password"
-                    required
-                    placeholder="••••••••"
-                    value={formData.password}
-                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    style={inputStyle}
-                  />
+                  <div style={{ position: 'relative' }}>
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      required
+                      minLength={6}
+                      placeholder="••••••••"
+                      value={formData.password}
+                      onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                      style={{ ...inputStyle, paddingRight: '3rem' }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      style={{
+                        position: 'absolute',
+                        right: '0.85rem',
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        background: 'none',
+                        border: 'none',
+                        color: '#4B5563',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: '0.25rem',
+                      }}
+                    >
+                      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
                 </div>
                 <div>
                   <label style={labelStyle}>
                     Confirm Password *
                   </label>
-                  <input
-                    type="password"
-                    required
-                    placeholder="••••••••"
-                    value={formData.confirmPassword}
-                    onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                    style={inputStyle}
-                  />
+                  <div style={{ position: 'relative' }}>
+                    <input
+                      type={showConfirmPassword ? 'text' : 'password'}
+                      required
+                      minLength={6}
+                      placeholder="••••••••"
+                      value={formData.confirmPassword}
+                      onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                      style={{ ...inputStyle, paddingRight: '3rem' }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowConfirmPassword((prev) => !prev)}
+                      aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+                      style={{
+                        position: 'absolute',
+                        right: '0.85rem',
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        background: 'none',
+                        border: 'none',
+                        color: '#4B5563',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: '0.25rem',
+                      }}
+                    >
+                      {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
                 </div>
               </div>
 

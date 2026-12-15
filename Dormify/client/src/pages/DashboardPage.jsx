@@ -10,6 +10,7 @@ import ResidentsDirectoryModal from '../components/ResidentsDirectoryModal';
 import RoomsDirectoryModal from '../components/RoomsDirectoryModal';
 import {
   LayoutDashboard,
+  User,
   Users,
   BedDouble,
   Bed,
@@ -1399,11 +1400,11 @@ export default function DashboardPage() {
         e.currentTarget.style.transform = 'translateY(0)';
       } : undefined}
     >
-      <div>
+      <div style={{ minWidth: 0, flex: 1 }}>
         <div style={{ fontSize: '0.78rem', color: '#374151', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.35rem', fontWeight: 600 }}>
           {label}
         </div>
-        <div style={{ fontSize: '2rem', fontWeight: 700, color: '#202020', lineHeight: 1.1 }}>
+        <div style={{ fontSize: 'clamp(1.35rem, 1.8vw, 1.85rem)', fontWeight: 700, color: '#202020', lineHeight: 1.15, wordBreak: 'break-word' }}>
           {value}
         </div>
         {subtitle && (
@@ -1440,47 +1441,6 @@ export default function DashboardPage() {
   return (
     <div className="dashboard-theme-forest" style={{ minHeight: '100vh', paddingTop: '70px', backgroundColor: '#F5F5F3' }}>
       <div style={{ width: '100%', minHeight: 'calc(100vh - 70px)' }}>
-        {/* Welcome Header (for Pending Residents) */}
-        {(isResident && (user?.isPending || residentData?.isPending || !residentData?.allocatedRoom)) && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', marginBottom: '2.5rem', padding: '1.5rem 2rem' }}>
-            <div>
-              <h1 className="font-serif" style={{ fontSize: 'clamp(2rem, 3.5vw, 2.75rem)', color: '#202020', fontWeight: 600 }}>
-                Welcome back, <span>{user?.name || 'User'}</span>
-              </h1>
-              <p style={{ color: '#737373', fontSize: '0.95rem' }}>
-                {isAdmin
-                  ? 'Overview of residents, occupancy, financials, maintenance tickets, and daily hostel logistics.'
-                  : isStaff
-                    ? 'Your active maintenance assignments, today’s visitor arrivals, and daily hostel tasks.'
-                    : 'Your allocated room, fee dues, maintenance requests, gate visitors, and dining menu.'}
-              </p>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-              <button
-                onClick={fetchDashboardData}
-                className="btn-secondary"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  padding: '0.65rem 1.25rem',
-                  fontSize: '0.85rem',
-                  cursor: 'pointer',
-                  backgroundcolor: '#202020',
-                  color: '#202020',
-                  border: '1px solid #E5E5E5',
-                  borderRadius: '9999px',
-                  fontWeight: 600,
-                }}
-              >
-                <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
-                <span>Refresh Stats</span>
-              </button>
-            </div>
-          </div>
-        )}
-
         {error && (
           <div style={{ padding: '1rem 1.5rem', borderRadius: '8px', backgroundColor: '#FEF2F2', border: '1px solid #FECACA', color: '#DC2626', marginBottom: '2rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <AlertCircle size={20} />
@@ -5862,85 +5822,7 @@ export default function DashboardPage() {
         {/* ========================================================= */}
         {/* 3. RESIDENT DASHBOARD VIEW (/resident/dashboard)          */}
         {/* ========================================================= */}
-        {isResident && (user?.isPending || residentData?.isPending || residentData?.profileSummary?.status === 'pending' || !residentData?.allocatedRoom) && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-            <div style={{ ...cardStyle, textAlign: 'center', padding: '3.5rem 2rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <div style={{ width: '80px', height: '80px', borderRadius: '50%', backgroundColor: '#F5F5F3', border: '1px solid #E5E5E5', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem' }}>
-                <Clock size={40} color="#c9a96e" />
-              </div>
-
-              <div className="pill-badge pill-badge-dark" style={{ width: 'fit-content', marginBottom: '1rem' }}>
-                <span style={{ color: '#c9a96e' }}>⏳</span>
-                <span>Application Under Review</span>
-              </div>
-
-              <h2 className="font-serif" style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: '#202020', fontWeight: 600, marginBottom: '1rem' }}>
-                Waiting for Room Allocation & Approval
-              </h2>
-
-              <p style={{ color: '#4B5563', fontSize: '1.05rem', lineHeight: 1.6, maxWidth: '640px', margin: '0 auto 2rem auto' }}>
-                Welcome to Dormify, <strong style={{ color: '#202020' }}>{user?.name}</strong>! Your resident registration has been recorded and is currently in queue. Hostel administration is reviewing your details and will assign your room and bed shortly.
-              </p>
-
-              {/* Status details card */}
-              <div style={{
-                width: '100%',
-                maxWidth: '560px',
-                backgroundColor: '#F9FAFB',
-                border: '1px solid #E5E5E5',
-                borderRadius: '12px',
-                padding: '1.5rem',
-                textAlign: 'left',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.85rem',
-                marginBottom: '2rem'
-              }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #E5E5E5', paddingBottom: '0.6rem' }}>
-                  <span style={{ color: '#4B5563', fontSize: '0.875rem' }}>Account Name:</span>
-                  <span style={{ color: '#202020', fontWeight: 500, fontSize: '0.875rem' }}>{user?.name}</span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #E5E5E5', paddingBottom: '0.6rem' }}>
-                  <span style={{ color: '#4B5563', fontSize: '0.875rem' }}>Registered Email:</span>
-                  <span style={{ color: '#202020', fontWeight: 500, fontSize: '0.875rem' }}>{user?.email}</span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #E5E5E5', paddingBottom: '0.6rem' }}>
-                  <span style={{ color: '#4B5563', fontSize: '0.875rem' }}>Contact Phone:</span>
-                  <span style={{ color: '#202020', fontWeight: 500, fontSize: '0.875rem' }}>{user?.phone || 'Not provided'}</span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #E5E5E5', paddingBottom: '0.6rem' }}>
-                  <span style={{ color: '#4B5563', fontSize: '0.875rem' }}>Status:</span>
-                  <span style={{ color: '#f59e0b', fontWeight: 600, fontSize: '0.875rem' }}>Pending Approval</span>
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-                <Link to="/profile" className="btn-gold" style={{ padding: '0.75rem 1.75rem', fontSize: '0.9rem', textDecoration: 'none' }}>
-                  Edit My Profile
-                </Link>
-                <button
-                  type="button"
-                  onClick={fetchDashboardData}
-                  className="btn-secondary"
-                  style={{ padding: '0.75rem 1.5rem', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
-                >
-                  <RefreshCw size={14} />
-                  <span>Check Status Refresh</span>
-                </button>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', color: '#4B5563', marginTop: '2.5rem' }}>
-                <ShieldCheck size={16} color="#c9a96e" />
-                <span>Hostel operations (payments, room details, gate passes, complaints, and food schedules) activate automatically upon room assignment.</span>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* ========================================================= */}
-        {/* 3B. ACTIVE ALLOCATED RESIDENT DASHBOARD VIEW              */}
-        {/* ========================================================= */}
-        {isResident && !user?.isPending && !residentData?.isPending && residentData?.allocatedRoom && (
+        {isResident && (
           <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'stretch', width: '100%', minHeight: 'calc(100vh - 70px)' }}>
             {/* Left Sidebar (Charcoal Black #202020) */}
             <div
@@ -5973,7 +5855,7 @@ export default function DashboardPage() {
                   id: 'home',
                   label: 'Dashboard',
                   description: 'Overview, room & dues summary',
-                  icon: <Home size={18} />,
+                  icon: <LayoutDashboard size={18} />,
                 },
                 {
                   id: 'room_bed',
@@ -6091,42 +5973,42 @@ export default function DashboardPage() {
 
             {/* Right Main Content Area */}
             <div style={{ flex: '1 1 0', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2rem', padding: '1.75rem 2.25rem', backgroundColor: '#F5F5F3' }}>
-              {/* HOME VIEW: Welcome Header, Stat Tiles, and Resident Profile Card */}
+              {/* HOME VIEW: Welcome Header, Stat Tiles, and 2-Column Breakdown */}
               {residentActiveTab === 'home' && (
                 <>
-                  {/* Welcome Header */}
+                  {/* Welcome Header matching Admin Dashboard */}
                   <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
                     <div>
-                      <h1 className="font-serif" style={{ fontSize: 'clamp(2rem, 3.5vw, 2.75rem)', color: '#202020', fontWeight: 600 }}>
-                        Welcome back, <span>{user?.name || 'User'}</span>
+                      <h1 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.35rem)', color: '#202020', fontWeight: 700, margin: 0, letterSpacing: '-0.02em' }}>
+                        Welcome back, {user?.name || 'Resident'}
                       </h1>
-                      <p style={{ color: '#4B5563', fontSize: '0.95rem' }}>
-                        Your allocated room, fee dues, maintenance requests, gate visitors, and dining menu.
+                      <p style={{ color: '#4B5563', fontSize: '0.925rem', margin: '0.35rem 0 0 0' }}>
+                        Overview of your room allocation, rent dues, maintenance requests, gate visitors, and mess menu.
                       </p>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-                      <button
-                        onClick={fetchDashboardData}
-                        className="btn-secondary"
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.5rem',
-                          padding: '0.65rem 1.25rem',
-                          fontSize: '0.85rem',
-                          cursor: 'pointer',
-                          backgroundcolor: '#202020',
-                          color: '#202020',
-                          border: '1px solid #E8E5DC',
-                          borderRadius: '9999px',
-                          fontWeight: 600,
-                        }}
-                      >
-                        <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
-                        <span>Refresh Stats</span>
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={fetchDashboardData}
+                      className="btn-secondary"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.5rem',
+                        padding: '0.6rem 1.2rem',
+                        fontSize: '0.85rem',
+                        cursor: 'pointer',
+                        backgroundColor: '#FFFFFF',
+                        color: '#202020',
+                        border: '1px solid #E5E5E5',
+                        borderRadius: '9999px',
+                        fontWeight: 600,
+                        boxShadow: '0 2px 6px rgba(0, 0, 0, 0.04)',
+                      }}
+                    >
+                      <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
+                      <span>Refresh Stats</span>
+                    </button>
                   </div>
 
                   {/* Top Stat Tiles for Resident */}
@@ -6165,138 +6047,198 @@ export default function DashboardPage() {
                     )}
                   </div>
 
-                  {/* Resident Profile Summary Card */}
-                  <div style={{ ...cardStyle, display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
-                      <div style={{ width: '64px', height: '64px', borderRadius: '50%', backgroundColor: 'rgba(217, 185, 120, 0.15)', border: '2px solid #D9B978', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', color: '#202020', fontWeight: 700 }}>
-                        {user?.name ? user.name[0].toUpperCase() : 'R'}
-                      </div>
-                      <div>
-                        <h3 style={{ fontSize: '1.25rem', color: '#202020', fontWeight: 600 }}>
-                          {user?.name}
-                        </h3>
-                        <div style={{ fontSize: '0.85rem', color: '#4B5563', marginTop: '0.2rem' }}>
-                          {user?.email} • {residentData?.profileSummary?.phone || user?.phone || 'No phone'}
-                        </div>
-                        <div style={{ fontSize: '0.775rem', color: '#47745C', fontWeight: 600, marginTop: '0.35rem' }}>
-                          Check-in Date: {residentData?.checkInDate ? new Date(residentData.checkInDate).toLocaleDateString() : 'N/A'} • Status: {residentData?.profileSummary?.status || 'Active'}
-                        </div>
-                      </div>
-                    </div>
+                  {/* Middle Row: 2-Column Admin-Style Grid (My Complaints by Status + Profile & Quick Actions) */}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
+                    {/* Left Card: My Complaints by Status */}
+                    {(() => {
+                      const myComplaints = residentData?.myComplaints || residentData?.recentComplaints || [];
+                      const pendingCount = myComplaints.filter((c) => c.status === 'pending').length;
+                      const inProgressCount = myComplaints.filter((c) => c.status === 'inProgress' || c.status === 'in_progress').length;
+                      const resolvedCount = myComplaints.filter((c) => c.status === 'resolved').length;
 
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-                        <button
-                          type="button"
-                          onClick={() => setResidentActiveTab('payments')}
-                          className="btn-gold"
-                          style={{
-                            padding: '0.65rem 1.25rem',
-                            fontSize: '0.85rem',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '0.45rem',
-                            cursor: 'pointer',
-                            boxShadow: '0 4px 14px rgba(201, 169, 110, 0.35)',
-                          }}
-                          title="Pay rent online with Razorpay and settle outstanding dues"
-                        >
-                          <CreditCard size={16} />
-                          <span>Pay Rent</span>
-                          {residentData?.pendingDues > 0 && (
-                            <span
-                              style={{
-                                padding: '0.1rem 0.45rem',
-                                borderRadius: '999px',
-                                backgroundColor: '#ef4444',
-                                color: '#202020',
-                                fontSize: '0.725rem',
-                                fontWeight: 700,
-                              }}
+                      return (
+                        <div style={cardStyle}>
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
+                            <h3 style={{ fontSize: '1.15rem', color: '#202020', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem', margin: 0 }}>
+                              <Wrench size={18} color="#D9B978" />
+                              <span>Complaints by Status</span>
+                            </h3>
+                            <button
+                              type="button"
+                              onClick={() => setResidentActiveTab('complaints')}
+                              style={{ background: 'none', border: 'none', color: '#4B5563', fontSize: '0.8rem', fontWeight: 500, cursor: 'pointer', padding: 0 }}
                             >
-                              Due ₹{Number(residentData.pendingDues).toLocaleString('en-IN')}
-                            </span>
-                          )}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleViewBedDetails}
-                          className="btn-secondary"
-                          style={{
-                            padding: '0.65rem 1.25rem',
-                            fontSize: '0.85rem',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '0.45rem',
-                            cursor: 'pointer',
-                            backgroundcolor: '#202020',
-                            border: '1px solid #E8E5DC',
-                            color: '#202020',
-                            borderRadius: '9999px',
-                            fontWeight: 600,
-                          }}
-                          title="View your allocated bed details and room status"
-                        >
-                          <BedDouble size={16} />
-                          <span>My Allocated Room</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setResidentActiveTab('available_rooms');
-                            setBedViewMode('other_beds');
-                          }}
-                          style={{
-                            padding: '0.65rem 1.25rem',
-                            fontSize: '0.85rem',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '0.45rem',
-                            cursor: 'pointer',
-                            backgroundColor: 'rgba(201, 169, 110, 0.15)',
-                            border: '1px solid rgba(201, 169, 110, 0.4)',
-                            borderRadius: '8px',
-                            color: '#c9a96e',
-                            fontWeight: 600,
-                            transition: 'all 0.2s ease',
-                          }}
-                          title="View other available rooms and vacancies across the hostel"
-                        >
-                          <Building size={16} />
-                          <span>Other Available Rooms</span>
-                          <span
-                            style={{
-                              padding: '0.1rem 0.45rem',
-                              borderRadius: '999px',
-                              backgroundColor: 'rgba(52, 211, 153, 0.2)',
-                              color: '#34d399',
-                              fontSize: '0.725rem',
-                              fontWeight: 700,
-                            }}
-                          >
-                            {otherRoomsWithVacancies.length}
-                          </span>
-                        </button>
-                      </div>
+                              View All →
+                            </button>
+                          </div>
 
-                      <button
-                        type="button"
-                        onClick={() => setResidentActiveTab('payments')}
-                        className="btn-secondary"
-                        style={{
-                          padding: '0.65rem 1.25rem',
-                          fontSize: '0.85rem',
-                          cursor: 'pointer',
-                          backgroundcolor: '#202020',
-                          border: '1px solid #E8E5DC',
-                          color: '#202020',
-                          borderRadius: '9999px',
-                          fontWeight: 600,
-                        }}
-                      >
-                        View Payment Receipts
-                      </button>
-                    </div>
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem', textAlign: 'center' }}>
+                            <div style={{ padding: '1rem', borderRadius: '8px', backgroundColor: '#FEE2E2', border: '1px solid #FECACA' }}>
+                              <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#EF4444' }}>
+                                {pendingCount}
+                              </div>
+                              <div style={{ fontSize: '0.75rem', color: '#4B5563', marginTop: '0.25rem', fontWeight: 500 }}>Pending</div>
+                            </div>
+                            <div style={{ padding: '1rem', borderRadius: '8px', backgroundColor: '#FEF3C7', border: '1px solid #FDE68A' }}>
+                              <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#D97706' }}>
+                                {inProgressCount}
+                              </div>
+                              <div style={{ fontSize: '0.75rem', color: '#4B5563', marginTop: '0.25rem', fontWeight: 500 }}>In Progress</div>
+                            </div>
+                            <div style={{ padding: '1rem', borderRadius: '8px', backgroundColor: '#DCFCE7', border: '1px solid #BBF7D0' }}>
+                              <div style={{ fontSize: '1.5rem', fontWeight: 700, color: '#10B981' }}>
+                                {resolvedCount}
+                              </div>
+                              <div style={{ fontSize: '0.75rem', color: '#4B5563', marginTop: '0.25rem', fontWeight: 500 }}>Resolved</div>
+                            </div>
+                          </div>
+
+                          {myComplaints.length > 0 && (
+                            <div style={{ marginTop: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                              {myComplaints.slice(0, 3).map((cmp) => (
+                                <div key={cmp._id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.75rem 1rem', borderRadius: '8px', backgroundColor: '#F5F3EE', border: '1px solid #E8E5DC' }}>
+                                  <div>
+                                    <div style={{ fontSize: '0.875rem', fontWeight: 600, color: '#202020' }}>{cmp.title}</div>
+                                    <div style={{ fontSize: '0.75rem', color: '#4B5563' }}>
+                                      {cmp.category} • {cmp.priority || 'medium'}
+                                    </div>
+                                  </div>
+                                  <span style={{
+                                    fontSize: '0.7rem',
+                                    padding: '0.2rem 0.6rem',
+                                    borderRadius: '999px',
+                                    fontWeight: 600,
+                                    backgroundColor: cmp.status === 'resolved' ? '#DCFCE7' : (cmp.status === 'inProgress' || cmp.status === 'in_progress') ? '#FEF3C7' : '#FEE2E2',
+                                    color: cmp.status === 'resolved' ? '#166534' : (cmp.status === 'inProgress' || cmp.status === 'in_progress') ? '#B45309' : '#B91C1C',
+                                  }}>
+                                    {cmp.status}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
+
+                    {/* Right Card: Total Payment Breakdown (Matching Admin Total Revenue Breakdown) */}
+                    {(() => {
+                      const myPayments = residentData?.myPayments || [];
+                      const paid = myPayments
+                        .filter((p) => String(p.status || '').toLowerCase() === 'paid')
+                        .reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+                      const pendingFromList = myPayments
+                        .filter((p) => String(p.status || '').toLowerCase() === 'pending')
+                        .reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+                      const overdue = myPayments
+                        .filter((p) => String(p.status || '').toLowerCase() === 'overdue')
+                        .reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+                      const pending = pendingFromList > 0 ? pendingFromList : (overdue > 0 ? 0 : Number(residentData?.pendingDues ?? 0));
+                      const totalAmount = paid + pending + overdue;
+
+                      const cx = 75;
+                      const cy = 75;
+                      const R = 64;
+                      const rawSlices = [
+                        { id: 'paid', label: 'Paid Rent', amount: paid, color: '#202020' },
+                        { id: 'pending', label: 'Pending Dues', amount: pending, color: '#D9B978' },
+                        ...(overdue > 0 ? [{ id: 'overdue', label: 'Overdue Dues', amount: overdue, color: '#EF4444' }] : []),
+                      ];
+                      const activeSlices = rawSlices.filter((s) => s.amount > 0);
+                      let pieSlices = [];
+                      if (activeSlices.length === 1) {
+                        pieSlices = [{ ...activeSlices[0], percentage: 100, isFullCircle: true }];
+                      } else if (activeSlices.length > 1) {
+                        let currentAngle = -Math.PI / 2;
+                        activeSlices.forEach((slice) => {
+                          const fraction = totalAmount > 0 ? slice.amount / totalAmount : 0;
+                          const sliceAngle = fraction * 2 * Math.PI;
+                          const endAngle = currentAngle + sliceAngle;
+                          const x1 = cx + R * Math.cos(currentAngle);
+                          const y1 = cy + R * Math.sin(currentAngle);
+                          const x2 = cx + R * Math.cos(endAngle);
+                          const y2 = cy + R * Math.sin(endAngle);
+                          const largeArcFlag = fraction > 0.5 ? 1 : 0;
+                          pieSlices.push({
+                            ...slice,
+                            percentage: Math.round(fraction * 100),
+                            pathData: `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${R} ${R} 0 ${largeArcFlag} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`,
+                            isFullCircle: false,
+                          });
+                          currentAngle = endAngle;
+                        });
+                      }
+
+                      return (
+                        <div style={cardStyle}>
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
+                            <h3 style={{ fontSize: '1.15rem', color: '#202020', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem', margin: 0 }}>
+                              <PieChart size={18} color="#202020" />
+                              <span>Total Payment Breakdown</span>
+                            </h3>
+                            <button
+                              type="button"
+                              onClick={() => setResidentActiveTab('payments')}
+                              style={{ background: 'none', border: 'none', color: '#4B5563', fontSize: '0.8rem', fontWeight: 500, cursor: 'pointer', padding: 0 }}
+                            >
+                              View Rent & Fees →
+                            </button>
+                          </div>
+
+                          {totalAmount === 0 ? (
+                            <div style={{ textAlign: 'center', padding: '2.5rem 1rem', color: '#4B5563' }}>
+                              <DollarSign size={36} color="#CBD5E1" style={{ margin: '0 auto 0.75rem auto' }} />
+                              <div style={{ fontSize: '0.95rem', color: '#202020', fontWeight: 600 }}>No Payment Records</div>
+                              <p style={{ fontSize: '0.8rem', color: '#4B5563', margin: '0.25rem 0 0 0' }}>
+                                No room rent payments or outstanding dues recorded yet.
+                              </p>
+                            </div>
+                          ) : (
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-around', flexWrap: 'wrap', gap: '1.5rem' }}>
+                              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0 }}>
+                                <svg viewBox="0 0 150 150" width="150" height="150" style={{ overflow: 'visible', filter: 'drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08))' }}>
+                                  {pieSlices.length === 1 && pieSlices[0].isFullCircle && (
+                                    <circle cx={cx} cy={cy} r={R} fill={pieSlices[0].color} stroke="#FFFFFF" strokeWidth="2">
+                                      <title>{`${pieSlices[0].label}: ₹${pieSlices[0].amount.toLocaleString('en-IN')} (100%)`}</title>
+                                    </circle>
+                                  )}
+                                  {pieSlices.length > 1 && pieSlices.map((slice) => (
+                                    <path key={slice.id} d={slice.pathData} fill={slice.color} stroke="#FFFFFF" strokeWidth="2" strokeLinejoin="round">
+                                      <title>{`${slice.label}: ₹${slice.amount.toLocaleString('en-IN')} (${slice.percentage}%)`}</title>
+                                    </path>
+                                  ))}
+                                </svg>
+                                <div style={{ textAlign: 'center', marginTop: '0.65rem' }}>
+                                  <div style={{ fontSize: '0.72rem', color: '#4B5563', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
+                                    Total Billed
+                                  </div>
+                                  <div style={{ fontSize: '1.2rem', fontWeight: 700, color: '#202020', lineHeight: 1.2, marginTop: '2px' }}>
+                                    ₹{totalAmount.toLocaleString('en-IN')}
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', minWidth: '170px', flex: 1 }}>
+                                {rawSlices.map((slice) => {
+                                  const pct = totalAmount > 0 ? Math.round((slice.amount / totalAmount) * 100) : 0;
+                                  return (
+                                    <div key={slice.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.6rem 0.85rem', borderRadius: '8px', backgroundColor: '#F5F3EE', border: '1px solid #E8E5DC' }}>
+                                      <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', fontWeight: 600, color: '#202020' }}>
+                                        <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: slice.color }} />
+                                        {slice.label}
+                                      </span>
+                                      <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#202020' }}>
+                                        ₹{slice.amount.toLocaleString('en-IN')} ({pct}%)
+                                      </span>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
                   </div>
                 </>
               )}
@@ -6309,8 +6251,88 @@ export default function DashboardPage() {
                     {/* 0. ROOM ALLOCATION & AMENITIES OR AVAILABLE ROOMS */}
                     {(residentActiveTab === 'room_bed' || residentActiveTab === 'available_rooms') && (
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                        {/* SUBVIEW 1: MY ALLOCATED ROOM */}
+                        {/* SUBVIEW 1: MY ALLOCATED ROOM OR PENDING ROOM REQUEST */}
                         {(residentActiveTab === 'room_bed' || (bedViewMode === 'my_room' && residentActiveTab !== 'available_rooms')) && (
+                          (user?.isPending || residentData?.isPending || residentData?.profileSummary?.status === 'pending' || !residentData?.allocatedRoom) ? (
+                            <div style={{ ...cardStyle, textAlign: 'center', padding: '3.5rem 2rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                              <div style={{ width: '80px', height: '80px', borderRadius: '50%', backgroundColor: '#F5F5F3', border: '1px solid #E5E5E5', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem' }}>
+                                <Clock size={40} color="#c9a96e" />
+                              </div>
+
+                              <div className="pill-badge pill-badge-dark" style={{ width: 'fit-content', marginBottom: '1rem' }}>
+                                <span style={{ color: '#c9a96e' }}>⏳</span>
+                                <span>Application Under Review</span>
+                              </div>
+
+                              <h2 className="font-serif" style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: '#202020', fontWeight: 600, marginBottom: '1rem' }}>
+                                Waiting for Room Allocation & Approval
+                              </h2>
+
+                              <p style={{ color: '#4B5563', fontSize: '1.05rem', lineHeight: 1.6, maxWidth: '640px', margin: '0 auto 2rem auto' }}>
+                                Welcome to Dormify, <strong style={{ color: '#202020' }}>{user?.name}</strong>! Your resident registration has been recorded and is currently in queue. Hostel administration is reviewing your details and will assign your room and bed shortly.
+                              </p>
+
+                              <div style={{
+                                width: '100%',
+                                maxWidth: '560px',
+                                backgroundColor: '#F9FAFB',
+                                border: '1px solid #E5E5E5',
+                                borderRadius: '12px',
+                                padding: '1.5rem',
+                                textAlign: 'left',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: '0.85rem',
+                                marginBottom: '2rem'
+                              }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #E5E5E5', paddingBottom: '0.6rem' }}>
+                                  <span style={{ color: '#4B5563', fontSize: '0.875rem' }}>Account Name:</span>
+                                  <span style={{ color: '#202020', fontWeight: 500, fontSize: '0.875rem' }}>{user?.name}</span>
+                                </div>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #E5E5E5', paddingBottom: '0.6rem' }}>
+                                  <span style={{ color: '#4B5563', fontSize: '0.875rem' }}>Registered Email:</span>
+                                  <span style={{ color: '#202020', fontWeight: 500, fontSize: '0.875rem' }}>{user?.email}</span>
+                                </div>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #E5E5E5', paddingBottom: '0.6rem' }}>
+                                  <span style={{ color: '#4B5563', fontSize: '0.875rem' }}>Contact Phone:</span>
+                                  <span style={{ color: '#202020', fontWeight: 500, fontSize: '0.875rem' }}>{user?.phone || 'Not provided'}</span>
+                                </div>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #E5E5E5', paddingBottom: '0.6rem' }}>
+                                  <span style={{ color: '#4B5563', fontSize: '0.875rem' }}>Status:</span>
+                                  <span style={{ color: '#f59e0b', fontWeight: 600, fontSize: '0.875rem' }}>Pending Approval</span>
+                                </div>
+                              </div>
+
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+                                <button
+                                  type="button"
+                                  onClick={() => setResidentActiveTab('home')}
+                                  className="btn-secondary"
+                                  style={{ padding: '0.75rem 1.5rem', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+                                >
+                                  <ArrowRight size={14} style={{ transform: 'rotate(180deg)' }} />
+                                  <span>Back to Dashboard</span>
+                                </button>
+                                <Link to="/profile" className="btn-gold" style={{ padding: '0.75rem 1.75rem', fontSize: '0.9rem', textDecoration: 'none' }}>
+                                  Edit My Profile
+                                </Link>
+                                <button
+                                  type="button"
+                                  onClick={fetchDashboardData}
+                                  className="btn-secondary"
+                                  style={{ padding: '0.75rem 1.5rem', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+                                >
+                                  <RefreshCw size={14} />
+                                  <span>Check Status Refresh</span>
+                                </button>
+                              </div>
+
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', color: '#4B5563', marginTop: '2.5rem' }}>
+                                <ShieldCheck size={16} color="#c9a96e" />
+                                <span>Hostel operations (payments, room details, gate passes, complaints, and food schedules) activate automatically upon room assignment.</span>
+                              </div>
+                            </div>
+                          ) : (
                           <div style={cardStyle}>
                             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.5rem', paddingBottom: '1.25rem', borderBottom: '1px solid #E5E5E5' }}>
                               <div>
@@ -6682,6 +6704,7 @@ export default function DashboardPage() {
                               </button>
                             </div>
                           </div>
+                          )
                         )}
 
                         {/* SUBVIEW 2: OTHER AVAILABLE BEDS DIRECTORY */}
@@ -7202,11 +7225,16 @@ export default function DashboardPage() {
                                             <ArrowRight size={14} color="#202020" />
                                           </button>
 
-                                          {/* Request Room Transfer Button under Room Bed Details & Occupancy */}
+                                          {/* Request Room / Transfer Button under Room Bed Details & Occupancy */}
                                           {vacantCount > 0 && (
                                             <button
                                               type="button"
                                               onClick={() => {
+                                                if (user?.isPending || residentData?.isPending || residentData?.profileSummary?.status === 'pending' || !residentData?.allocatedRoom) {
+                                                  setResidentActiveTab('room_bed');
+                                                  setBedViewMode('my_room');
+                                                  return;
+                                                }
                                                 setTransferTargetRoomId(rm._id);
                                                 const firstFree = rmBeds.find((b) => b.status === 'available');
                                                 setTransferTargetBed(firstFree ? firstFree.bedNumber : '');
@@ -7228,7 +7256,11 @@ export default function DashboardPage() {
                                                 transition: 'all 0.15s ease',
                                               }}
                                             >
-                                              <span>Request Room Transfer</span>
+                                              <span>
+                                                {(user?.isPending || residentData?.isPending || residentData?.profileSummary?.status === 'pending' || !residentData?.allocatedRoom)
+                                                  ? 'Request Room'
+                                                  : 'Request Room Transfer'}
+                                              </span>
                                               <ArrowRight size={15} />
                                             </button>
                                           )}
